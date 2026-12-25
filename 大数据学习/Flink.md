@@ -328,3 +328,14 @@ Fuxi（伏羲）
 DataWorks 负责编排和触发，MaxCompute 负责计算，Fuxi 负责底层资源调度。
 准确说法是：
 DataWorks 是上层调度编排平台，底层是不是 YARN，取决于绑定的计算引擎。绑定 MaxCompute 时主要由 Fuxi 调度；绑定 EMR、CDH 或 Hadoop 集群时才可能使用 YARN。
+
+常见计算引擎：
+
+| 计算引擎                 | 主要用途                           | 常见运行环境                           |
+| -------------------- | ------------------------------ | -------------------------------- |
+| **Flink**            | 实时流处理，也支持批处理                   | YARN、Kubernetes、Standalone       |
+| **Spark**            | 离线批处理、SQL、机器学习，也支持流处理          | YARN、Kubernetes、Spark Standalone |
+| **Hadoop MapReduce** | 传统离线批处理，分 Map、Reduce 阶段        | YARN                             |
+| **Tez**              | 执行由多个处理阶段组成的计算图，常作为 Hive 的执行引擎 | YARN                             |
+| **Trino / Presto**   | 交互式 SQL、跨数据源查询                 | 常驻查询集群，可部署在服务器或 Kubernetes       |
+| **MaxCompute**       | 托管的数据仓库计算，支持 SQL、MR 等          | 阿里云托管，底层使用 Fuxi                  |
